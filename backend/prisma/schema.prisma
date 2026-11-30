@@ -1,0 +1,66 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model City {
+  id          String   @id @default(cuid())
+  name        String
+  slug        String   @unique
+  state       String
+  country     String   @default("India")
+  countryCode String   @default("IN") @map("country_code")
+  latitude    Float
+  longitude   Float
+  isActive    Boolean  @default(true) @map("is_active")
+  isPopular   Boolean  @default(false) @map("is_popular")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  areas               Area[]
+  userPreferences     UserLocationPreference[]
+
+  @@index([isActive, isPopular])
+  @@index([slug])
+  @@map("cities")
+}
+
+model Area {
+  id         String   @id @default(cuid())
+  cityId     String   @map("city_id")
+  name       String
+  postalCode String?  @map("postal_code")
+  latitude   Float?
+  longitude  Float?
+  isActive   Boolean  @default(true) @map("is_active")
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  city            City                     @relation(fields: [cityId], references: [id])
+  userPreferences UserLocationPreference[]
+
+  @@index([cityId])
+  @@map("areas")
+}
+
+model UserLocationPreference {
+  id              String   @id @default(cuid())
+  userId          String   @map("user_id")
+  cityId          String   @map("city_id")
+  areaId          String?  @map("area_id")
+  latitude        Float?
+  longitude       Float?
+  locationSource  String   @default("manual") @map("location_source")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+
+  city City  @relation(fields: [cityId], references: [id])
+  area Area? @relation(fields: [areaId], references: [id])
+
+  @@unique([userId])
+  @@index([userId])
+  @@map("user_location_preferences")
+}
