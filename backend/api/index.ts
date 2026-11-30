@@ -12,7 +12,7 @@ async function bootstrap() {
     const app = await NestFactory.create(AppModule, new ExpressAdapter(server), {
       logger: ["error", "warn"],
     });
-    app.setGlobalPrefix("api/v1");
+    app.setGlobalPrefix("api/v1", { exclude: ["/", "health"] });
     app.useGlobalPipes(new ValidationPipe({ whitelist: true, transform: true }));
     app.enableCors({ origin: "*" });
     await app.init();

@@ -4,11 +4,11 @@ import { AppModule } from "./app.module";
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
-  app.setGlobalPrefix("api/v1");
+  app.setGlobalPrefix("api/v1", { exclude: ["/", "health"] });
   app.useGlobalPipes(new ValidationPipe({ whitelist: true, transform: true }));
   app.enableCors();
   const port = process.env.PORT ?? 3001;
   await app.listen(port);
-  console.log(`CityMart API running on http://localhost:${port}/api/v1`);
+  console.log(`CityMart API running on http://localhost:${port}`);
 }
 bootstrap();
