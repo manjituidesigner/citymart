@@ -1,7 +1,8 @@
 import { CityItem, AreaItem, ResolvedCity } from "../types/location.types";
 
-// When running locally, change this to your machine IP if testing on a physical device
-const BASE_URL = "http://localhost:3001/api/v1";
+// Read from EXPO_PUBLIC_API_URL on Vercel/web, or fallback to localhost:3001 for local dev
+const BASE_URL =
+  process.env.EXPO_PUBLIC_API_URL || "http://localhost:3001/api/v1";
 
 interface ApiResponse<T> {
   success: boolean;

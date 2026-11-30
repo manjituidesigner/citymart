@@ -1,10 +1,12 @@
 generator client {
-  provider = "prisma-client-js"
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "rhel-openssl-3.0.x", "rhel-openssl-1.0.x"]
 }
 
 datasource db {
-  provider = "postgresql"
-  url      = env("DATABASE_URL")
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
 }
 
 model City {
@@ -48,14 +50,14 @@ model Area {
 }
 
 model UserLocationPreference {
-  id              String   @id @default(cuid())
-  userId          String   @map("user_id")
-  cityId          String   @map("city_id")
-  areaId          String?  @map("area_id")
-  latitude        Float?
-  longitude       Float?
-  locationSource  String   @default("manual") @map("location_source")
-  updatedAt       DateTime @updatedAt @map("updated_at")
+  id             String   @id @default(cuid())
+  userId         String   @map("user_id")
+  cityId         String   @map("city_id")
+  areaId         String?  @map("area_id")
+  latitude       Float?
+  longitude      Float?
+  locationSource String   @default("manual") @map("location_source")
+  updatedAt      DateTime @updatedAt @map("updated_at")
 
   city City  @relation(fields: [cityId], references: [id])
   area Area? @relation(fields: [areaId], references: [id])
